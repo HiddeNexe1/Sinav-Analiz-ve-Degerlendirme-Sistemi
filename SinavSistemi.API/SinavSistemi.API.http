@@ -1,0 +1,6 @@
+@SinavSistemi.API_HostAddress = http://localhost:5273
+
+GET {{SinavSistemi.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

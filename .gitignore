@@ -1,0 +1,28 @@
+# .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Node / React / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.local
+.env.production
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# İşletim Sistemi ve Geçici Dosyalar
+.DS_Store
+Thumbs.db
+*.log
