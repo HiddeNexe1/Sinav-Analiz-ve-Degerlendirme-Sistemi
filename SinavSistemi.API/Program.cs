@@ -11,7 +11,7 @@ using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Temel Servisler (Controller, JSON Döngü Koruması, Swagger, PostgreSQL)
+// 1. Temel Servisler 
 builder.Services.AddControllers()
 
     .AddJsonOptions(options =>
@@ -50,7 +50,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
-// 3. Brute-Force Koruması: Dakikada en fazla 10 deneme (429 Too Many Requests)
+// 3. Brute-Force Koruması
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -73,9 +73,10 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("SelcukPolicy", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://localhost:3000")
+        policy.SetIsOriginAllowed(_ => true)
               .AllowAnyHeader()
-              .AllowAnyMethod();
+              .AllowAnyMethod()
+              .AllowCredentials();
     });
 });
 
