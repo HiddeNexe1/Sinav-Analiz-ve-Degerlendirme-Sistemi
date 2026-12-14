@@ -144,6 +144,21 @@ using (var scope = app.Services.CreateScope())
         });
         db.SaveChanges();
     }
+    if (!db.Users.Any(u => u.Email.ToLower() == "bolumbaskani@selcuk.edu.tr"))
+{
+    db.Users.Add(new SinavSistemi.API.Models.User
+    {
+        Name = "Bölüm Başkanı",
+        Email = "bolumbaskani@selcuk.edu.tr",
+        Password = BCrypt.Net.BCrypt.HashPassword("123456"),
+        Title = "Prof. Dr.",
+        Department = "Bilgisayar Mühendisliği",
+        Role = "Bölüm Başkanı",
+        Status = "Aktif",
+        MustChangePassword = false
+    });
+    db.SaveChanges();
+}
     else
     {
         var admin = db.Users.First(u => u.Email.ToLower() == "admin@selcuk.edu.tr");
